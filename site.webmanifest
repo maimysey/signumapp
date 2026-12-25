@@ -1,0 +1,12 @@
+{
+  "name": "Signum",
+  "short_name": "Signum",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070e1f",
+  "theme_color": "#2563eb",
+  "icons": [
+    { "src": "./assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/img/icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
