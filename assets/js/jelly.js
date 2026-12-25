@@ -1,6 +1,6 @@
 /* Иммерсивная физика «желейных» кнопок с эффектом жидкого стекла.
-   Два аккуратных профиля: мягкий для таббара/чипсов (не вылезает за границы)
-   и упругий «желейный» для основных кнопок и карточек. */
+   Мёртвая зона 6px защищает обычный тап от случайного сдвига на мобильных WebView,
+   а при удержании и движении пальца кнопка упруго тянется с жидким бликом. */
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -17,7 +17,7 @@
     return Math.max(min, Math.min(max, v));
   }
 
-  function isSoft(el) {
+  function isCompact(el) {
     return el.classList.contains("tab") || el.classList.contains("admin-tab") || el.classList.contains("head-logo");
   }
 
@@ -40,37 +40,39 @@
     const el = e.target.closest(".jelly");
     if (!el || el.disabled) return;
     const rect = el.getBoundingClientRect();
-    const soft = isSoft(el);
-    active = { el, rect, soft, startX: e.clientX, startY: e.clientY };
+    const compact = isCompact(el);
+    active = { el, rect, compact, startX: e.clientX, startY: e.clientY };
     setHighlight(el, rect, e.clientX, e.clientY);
     el.classList.add("is-jelly-active");
-    el.style.transform = soft ? "scale(1.018)" : "scale(1.026)";
+    el.style.transform = compact ? "scale(1.018)" : "scale(1.024)";
     haptic();
   }, { passive: true });
 
   document.addEventListener("pointermove", (e) => {
     if (!active) return;
-    const { el, rect, soft, startX, startY } = active;
+    const { el, rect, compact, startX, startY } = active;
     const rawDx = e.clientX - startX;
     const rawDy = e.clientY - startY;
 
-    // Если пользователь начал вертикальный скролл — мягко отпускаем «желе»
-    if (Math.abs(rawDy) > 28 && Math.abs(rawDy) > Math.abs(rawDx) * 1.35) {
+    // Вертикальный скролл — мягко отпускаем «желе»
+    if (Math.abs(rawDy) > 26 && Math.abs(rawDy) > Math.abs(rawDx) * 1.35) {
       release();
       return;
     }
 
-    const maxX = soft ? 3 : 6;
-    const maxY = soft ? 2 : 5;
-    const damp = soft ? 0.12 : 0.18;
-    const baseScale = soft ? 1.018 : 1.026;
-
-    const tx = clamp(rawDx * damp, -maxX, maxX);
-    const ty = clamp(rawDy * damp, -maxY, maxY);
-    const sx = baseScale + Math.abs(tx) * (soft ? 0.0025 : 0.004) - Math.abs(ty) * 0.0015;
-    const sy = baseScale + Math.abs(ty) * (soft ? 0.0025 : 0.004) - Math.abs(tx) * 0.0015;
-
     setHighlight(el, rect, e.clientX, e.clientY);
+
+    // Компактные вкладки (таббар, админ-табы) не смещаем, чтобы тап всегда был идеально точным
+    if (compact) return;
+
+    // Мёртвая зона 6px: обычный тап не сдвигает кнопку под пальцем
+    if (Math.hypot(rawDx, rawDy) < 6) return;
+
+    const tx = clamp(rawDx * 0.16, -6, 6);
+    const ty = clamp(rawDy * 0.16, -5, 5);
+    const sx = 1.024 + Math.abs(tx) * 0.0035 - Math.abs(ty) * 0.0015;
+    const sy = 1.024 + Math.abs(ty) * 0.0035 - Math.abs(tx) * 0.0015;
+
     el.style.transform =
       `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
   }, { passive: true });
