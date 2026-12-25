@@ -2,7 +2,7 @@
 window.SIGNUM_CONFIG = {
   appName: "Signum",
   // Адрес бэкенда на Render (без завершающего слэша)
-  apiUrl: "https://signum-bot.onrender.com",
+  apiUrl: "https://signum-fidu.onrender.com",
   // Опционально: контакт преподавателя для кнопки «Получить доступ» в пробном режиме
   teacherContact: "",
 };
