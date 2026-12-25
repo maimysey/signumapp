@@ -196,9 +196,9 @@ html, body {
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(
-    140px circle at var(--jx, 50%) var(--jy, 50%),
-    rgba(255, 255, 255, 0.34),
-    rgba(147, 197, 253, 0.14) 42%,
+    115px circle at var(--jx, 50%) var(--jy, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(147, 197, 253, 0.10) 44%,
     transparent 72%
   );
   transition: opacity 200ms var(--ease-out);
@@ -309,6 +309,8 @@ html, body {
   border-top-color: var(--glass-rim);
   box-shadow: var(--shadow-md);
   pointer-events: auto;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .tab {

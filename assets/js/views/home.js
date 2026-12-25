@@ -1,6 +1,7 @@
-/* Главный экран: Быстрый старт, Повторить ошибки, сводка прогресса, плашка пробного режима */
+/* Главный экран: огонёк/стрик, Быстрый старт, недельная цель + рулетка, Повторить ошибки, Кооператив 1v1 */
 (function () {
   const { S, esc } = window.SignumState;
+  const WD = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
   function render() {
     const u = S.user;
@@ -11,6 +12,17 @@
       today_answered: 0,
       daily_goal: 25,
     };
+    const eng = S.engagement || {};
+    const st = eng.streak || {
+      current: 0,
+      best: 0,
+      flame_today: false,
+      today_answered: p.today_answered || 0,
+      daily_goal: p.daily_goal || 25,
+      remaining_today: Math.max(0, (p.daily_goal || 25) - (p.today_answered || 0)),
+      week_days: [],
+    };
+    const wk = eng.weekly || { answered: 0, goal: 400, percent: 0, can_spin: false, already_spun: false };
 
     const trialBanner = !u.has_full_access
       ? `<div class="trial-banner">
@@ -20,6 +32,22 @@
            </div>
          </div>`
       : "";
+
+    const weekStripHtml = (st.week_days || []).length
+      ? `<div class="week-strip">${st.week_days
+          .map(
+            (d) => `
+            <div class="week-day ${d.lit ? "is-lit" : ""} ${d.is_today ? "is-today" : ""}">
+              <span>${WD[d.weekday]}</span>
+              <span class="week-day__dot">${d.lit ? "🔥" : d.answered > 0 ? "·" : "○"}</span>
+            </div>`
+          )
+          .join("")}</div>`
+      : "";
+
+    const flamePill = st.flame_today
+      ? `<span class="pill pill--ok">🔥 Серия: ${st.current} дн.</span>`
+      : `<span class="pill">🔥 Серия: ${st.current} дн.</span>`;
 
     const mistakesBtn =
       p.open_mistakes > 0
@@ -42,25 +70,60 @@
              <div class="admin-item__sub">Все сложные вопросы закрыты — так держать.</div>
            </div>`;
 
+    const wheelBtnLabel = wk.can_spin
+      ? "🎡 Крутить колесо фортуны"
+      : wk.already_spun
+        ? "🎡 Приз недели получен"
+        : `🎡 Колесо фортуны (${wk.answered}/${wk.goal})`;
+
     return `
       ${trialBanner}
       <div class="glass-card hero-card">
         <div class="hero-card__meta">
           <div class="admin-item__sub" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">
-            Сегодня решено
+            ${st.flame_today ? "Огонёк зажжён" : "Сегодня до огонька"}
           </div>
-          <span class="pill">${p.accuracy}% точность</span>
+          ${flamePill}
         </div>
-        <div class="hero-card__stat">${p.today_answered} <span>/ ${p.daily_goal}</span></div>
+        <div class="hero-card__stat">${st.today_answered} <span>/ ${st.daily_goal}</span></div>
+        ${weekStripHtml}
         <p class="hero-card__desc">
-          «Быстрый старт» собирает умную подборку: сначала ваши ошибки, затем нетронутые темы.
+          ${st.flame_today ? "Отлично! Огонёк дня горит, серия продолжается." : `Решите ещё ${st.remaining_today} заданий, чтобы зажечь огонёк дня.`}
         </p>
         <button class="btn btn--primary btn--full jelly" type="button" data-start-mode="quick">
           Быстрый старт
         </button>
       </div>
 
+      <div class="glass-card">
+        <div class="admin-item__top">
+          <div>
+            <div class="admin-item__title">Цель недели</div>
+            <div class="admin-item__sub">${wk.answered} из ${wk.goal} заданий</div>
+          </div>
+          <span class="pill ${wk.can_spin ? "pill--ok" : ""}">${wk.percent}%</span>
+        </div>
+        <div class="goal-bar"><div class="goal-bar__fill" style="width:${wk.percent}%"></div></div>
+        <button class="btn ${wk.can_spin ? "btn--primary" : ""} btn--full jelly" type="button" data-open-wheel>
+          ${wheelBtnLabel}
+        </button>
+      </div>
+
       ${mistakesBtn}
+
+      <div class="glass-card">
+        <div class="admin-item__top">
+          <div>
+            <div class="admin-item__title">Кооператив 1 на 1</div>
+            <div class="admin-item__sub">10 одинаковых заданий на скорость с другом или онлайн-участником</div>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <button class="btn btn--full jelly" type="button" data-open-coop>
+            ⚡ Играть вместе
+          </button>
+        </div>
+      </div>
 
       <div class="stat-grid">
         <div class="stat-tile">
@@ -72,8 +135,8 @@
           <div class="stat-tile__lbl">Точность</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-tile__val">${p.open_mistakes}</div>
-          <div class="stat-tile__lbl">К повтору</div>
+          <div class="stat-tile__val">${st.best}</div>
+          <div class="stat-tile__lbl">Лучш. серия</div>
         </div>
       </div>
 

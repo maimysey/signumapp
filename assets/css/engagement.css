@@ -1,0 +1,328 @@
+/* Стили этапа 2: огонёк/стрик, календарь месяца, недельная цель, колесо фортуны, ачивки, рамки, кооператив */
+
+/* Полоска 7 дней (огонёк недели) */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin: 14px 0 16px;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 2px;
+  border-radius: 12px;
+  background: var(--glass);
+  border: 1px solid var(--rule);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.week-day.is-today {
+  border-color: var(--accent-2);
+}
+
+.week-day.is-lit {
+  background: linear-gradient(160deg, rgba(59, 130, 246, 0.24), rgba(96, 165, 250, 0.1));
+  border-color: rgba(96, 165, 250, 0.45);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.week-day__dot {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* Прогресс-бар недельной цели */
+.goal-bar {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-strong);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.goal-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 100%);
+  transition: width 360ms var(--ease-out);
+}
+
+/* Аватарка с рамкой и шапкой */
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar-wrap {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.avatar-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, var(--accent-soft), var(--glass-strong));
+  border: 2px solid var(--rule-strong);
+  font-family: var(--ff-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.avatar-circle.frame_sapphire {
+  border: 2.5px solid #60a5fa;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.55), inset 0 0 10px rgba(96, 165, 250, 0.25);
+}
+
+.avatar-circle.frame_gold {
+  border: 2.5px solid #fbbf24;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.5), inset 0 0 10px rgba(251, 191, 36, 0.22);
+}
+
+.avatar-circle.frame_aurora {
+  border: 2.5px solid #a78bfa;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.5), inset 0 0 10px rgba(96, 165, 250, 0.25);
+}
+
+.avatar-hat {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  font-size: 1.35rem;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+/* Календарь на месяц */
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-month {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-transform: capitalize;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.cal-wd {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  background: var(--glass);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.cal-cell.is-empty {
+  border-color: transparent;
+  background: transparent;
+  pointer-events: none;
+}
+
+.cal-cell.is-some {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.cal-cell.is-lit {
+  background: linear-gradient(145deg, rgba(37, 99, 235, 0.45), rgba(96, 165, 250, 0.25));
+  border-color: rgba(96, 165, 250, 0.55);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cal-cell.is-today {
+  box-shadow: inset 0 0 0 1.5px var(--accent-2);
+}
+
+.cal-cell__sub {
+  font-size: 0.6rem;
+  opacity: 0.85;
+  line-height: 1;
+}
+
+/* Ачивки и награды */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.badge-card {
+  padding: 11px 12px;
+  border-radius: var(--radius-m);
+  background: var(--glass);
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.badge-card__icon { font-size: 1.3rem; line-height: 1.1; }
+.badge-card__title { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
+.badge-card__desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+
+/* Колесо фортуны */
+.wheel-stage {
+  position: relative;
+  width: 248px;
+  height: 248px;
+  margin: 10px auto 16px;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 18px solid #fbbf24;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+}
+
+.wheel-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--glass-rim);
+  box-shadow: var(--shadow-glow), inset 0 0 24px rgba(0, 0, 0, 0.3);
+  background: conic-gradient(
+    #1d4ed8 0deg 60deg,
+    #1e3a8a 60deg 120deg,
+    #2563eb 120deg 180deg,
+    #172554 180deg 240deg,
+    #3b82f6 240deg 300deg,
+    #1e40af 300deg 360deg
+  );
+  position: relative;
+  transition: transform 4.2s cubic-bezier(0.16, 0.92, 0.22, 1);
+}
+
+.wheel-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 104px;
+  transform-origin: 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #eff6ff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.wheel-hub {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 2px solid var(--glass-rim);
+  display: grid;
+  place-items: center;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--ink);
+  z-index: 3;
+}
+
+/* Кооператив 1 на 1 */
+.coop-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--accent-2);
+  text-align: center;
+  padding: 12px;
+  border-radius: var(--radius-m);
+  background: var(--glass-strong);
+  border: 1px dashed var(--rule-strong);
+  margin: 10px 0;
+}
+
+.coop-versus {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.coop-player {
+  padding: 10px 12px;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.coop-player__name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.coop-player__score {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.online-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  margin-right: 6px;
+}

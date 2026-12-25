@@ -68,14 +68,21 @@
       const o = cache.overview || {};
       return `
         <div class="stat-grid">
-          <div class="stat-tile"><div class="stat-tile__val">${o.users_total || 0}</div><div class="stat-tile__lbl">Пользователей</div></div>
-          <div class="stat-tile"><div class="stat-tile__val">${o.topics_total || 0}</div><div class="stat-tile__lbl">Тем</div></div>
-          <div class="stat-tile"><div class="stat-tile__val">${o.questions_total || 0}</div><div class="stat-tile__lbl">Заданий</div></div>
+          <button class="stat-tile stat-tile--btn jelly" type="button" data-admin-tab="students"><div class="stat-tile__val">${o.users_total || 0}</div><div class="stat-tile__lbl">Учеников</div></button>
+          <button class="stat-tile stat-tile--btn jelly" type="button" data-admin-tab="topics"><div class="stat-tile__val">${o.topics_total || 0}</div><div class="stat-tile__lbl">Тем</div></button>
+          <button class="stat-tile stat-tile--btn jelly" type="button" data-admin-tab="questions"><div class="stat-tile__val">${o.questions_total || 0}</div><div class="stat-tile__lbl">Заданий</div></button>
         </div>
         <div class="stat-grid">
-          <div class="stat-tile"><div class="stat-tile__val">${o.students_full || 0}</div><div class="stat-tile__lbl">Полный доступ</div></div>
-          <div class="stat-tile"><div class="stat-tile__val">${o.answers_total || 0}</div><div class="stat-tile__lbl">Всего ответов</div></div>
-          <div class="stat-tile"><div class="stat-tile__val">${o.open_reports || 0}</div><div class="stat-tile__lbl">Жалоб</div></div>
+          <button class="stat-tile stat-tile--btn jelly" type="button" data-admin-tab="access"><div class="stat-tile__val">${o.students_full || 0}</div><div class="stat-tile__lbl">Полный доступ</div></button>
+          <button class="stat-tile stat-tile--btn jelly" type="button" data-admin-tab="logs"><div class="stat-tile__val">${o.answers_total || 0}</div><div class="stat-tile__lbl">Ответов</div></button>
+          <button class="stat-tile stat-tile--btn jelly" type="button" data-admin-tab="reports"><div class="stat-tile__val">${o.open_reports || 0}</div><div class="stat-tile__lbl">Жалоб</div></button>
+        </div>
+        <div class="glass-card" style="margin-top:12px">
+          <div class="admin-actions" style="margin-top:0">
+            <button class="btn btn--sm btn--primary jelly" type="button" data-admin-tab="import">Импорт файла</button>
+            <button class="btn btn--sm jelly" type="button" data-admin-tab="access">Инвайт-ссылки</button>
+            <button class="btn btn--sm jelly" type="button" data-admin-tab="logs">Логи и выгрузка</button>
+          </div>
         </div>
       `;
     }

@@ -1,31 +1,39 @@
 /* Стили встроенной админ-панели Mini App */
 
 .admin-tabs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 6px;
   margin-bottom: 14px;
-  scrollbar-width: none;
 }
-.admin-tabs::-webkit-scrollbar { display: none; }
 
 .admin-tab {
-  flex-shrink: 0;
-  padding: 8px 13px;
-  border-radius: var(--radius-pill);
+  min-height: 38px;
+  padding: 7px 6px;
+  border-radius: 13px;
   border: 1px solid var(--rule);
   background: var(--surface);
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .admin-tab.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  border-color: rgba(255, 255, 255, 0.24);
   color: #fff;
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-tile--btn {
+  cursor: pointer;
+  text-align: center;
+  font-family: inherit;
 }
 
 .admin-list {

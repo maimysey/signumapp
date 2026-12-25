@@ -1,6 +1,6 @@
 /* Иммерсивная физика «желейных» кнопок с эффектом жидкого стекла.
-   При нажатии элемент слегка увеличивается под пальцем, блик следует за точкой касания,
-   а при движении пальца кнопка упруго тянется и мягко пружинит назад при отпускании. */
+   Два аккуратных профиля: мягкий для таббара/чипсов (не вылезает за границы)
+   и упругий «желейный» для основных кнопок и карточек. */
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -15,6 +15,10 @@
 
   function clamp(v, min, max) {
     return Math.max(min, Math.min(max, v));
+  }
+
+  function isSoft(el) {
+    return el.classList.contains("tab") || el.classList.contains("admin-tab") || el.classList.contains("head-logo");
   }
 
   function setHighlight(el, rect, clientX, clientY) {
@@ -36,30 +40,35 @@
     const el = e.target.closest(".jelly");
     if (!el || el.disabled) return;
     const rect = el.getBoundingClientRect();
-    active = { el, rect, startX: e.clientX, startY: e.clientY };
+    const soft = isSoft(el);
+    active = { el, rect, soft, startX: e.clientX, startY: e.clientY };
     setHighlight(el, rect, e.clientX, e.clientY);
     el.classList.add("is-jelly-active");
-    el.style.transform = "scale(1.032)";
+    el.style.transform = soft ? "scale(1.018)" : "scale(1.026)";
     haptic();
   }, { passive: true });
 
   document.addEventListener("pointermove", (e) => {
     if (!active) return;
-    const { el, rect, startX, startY } = active;
+    const { el, rect, soft, startX, startY } = active;
     const rawDx = e.clientX - startX;
     const rawDy = e.clientY - startY;
 
-    // Если пользователь начал активный вертикальный скролл — мягко отпускаем «желе»
-    if (Math.abs(rawDy) > 34 && Math.abs(rawDy) > Math.abs(rawDx) * 1.4) {
+    // Если пользователь начал вертикальный скролл — мягко отпускаем «желе»
+    if (Math.abs(rawDy) > 28 && Math.abs(rawDy) > Math.abs(rawDx) * 1.35) {
       release();
       return;
     }
 
-    // Демпфированное растяжение (эффект упругого желе)
-    const tx = clamp(rawDx * 0.22, -10, 10);
-    const ty = clamp(rawDy * 0.22, -8, 8);
-    const sx = 1.032 + Math.abs(tx) * 0.0045 - Math.abs(ty) * 0.002;
-    const sy = 1.032 + Math.abs(ty) * 0.0045 - Math.abs(tx) * 0.002;
+    const maxX = soft ? 3 : 6;
+    const maxY = soft ? 2 : 5;
+    const damp = soft ? 0.12 : 0.18;
+    const baseScale = soft ? 1.018 : 1.026;
+
+    const tx = clamp(rawDx * damp, -maxX, maxX);
+    const ty = clamp(rawDy * damp, -maxY, maxY);
+    const sx = baseScale + Math.abs(tx) * (soft ? 0.0025 : 0.004) - Math.abs(ty) * 0.0015;
+    const sy = baseScale + Math.abs(ty) * (soft ? 0.0025 : 0.004) - Math.abs(tx) * 0.0015;
 
     setHighlight(el, rect, e.clientX, e.clientY);
     el.style.transform =
