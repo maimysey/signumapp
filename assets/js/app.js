@@ -364,11 +364,26 @@
       return;
     }
 
+    // Выход из тренировки
+    if (e.target.closest("[data-exit-quiz]")) {
+      S.quiz = null;
+      try { await refreshUserData(); } catch (_) {}
+      render();
+      return;
+    }
+
     // Квиз
-    if (await window.SignumQuizView.handleClick(e, render, refreshUserData)) return;
+    if (S.quiz && (await window.SignumQuizView.handleEvent(e, render))) return;
 
     // Админка
-    if (S.activeTab === "admin" && (await window.SignumAdminView.handleClick(e, render))) return;
+    if (S.activeTab === "admin") {
+      try {
+        if (await window.SignumAdminView.handleClick(e, render)) return;
+      } catch (err) {
+        toast(err.message || "Ошибка админ-панели");
+        return;
+      }
+    }
 
     // Копирование текста (код кооператива и т.д.)
     const copyEl = e.target.closest("[data-copy-text]");
