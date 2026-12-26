@@ -1,11 +1,12 @@
 /* Экран профиля: аватар с рамкой/шапкой, календарь месяца, ачивки, награды, уведомления, прогресс по темам */
 (function () {
   const { S, esc } = window.SignumState;
+  const { icon } = window.SignumIcons;
   const MONTHS = [
     "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
     "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь",
   ];
-  const HAT_ICON = { hat_winter: "🎅", hat_crown: "👑" };
+  const HAT_ICON = { hat_winter: "snowflake", hat_crown: "crown" };
 
   function roleLabel(role) {
     const map = {
@@ -33,16 +34,16 @@
         return `
           <button class="${cls}" type="button" data-cal-day="${esc(d.date)}" data-cal-ans="${d.answered}" data-cal-cor="${d.correct}">
             <span>${d.day}</span>
-            ${d.answered > 0 ? `<span class="cal-cell__sub">${d.lit ? "🔥" : d.answered}</span>` : ""}
+            ${d.answered > 0 ? `<span class="cal-cell__sub">${d.lit ? icon("flame", "ico--xs ico--flame") : d.answered}</span>` : ""}
           </button>`;
       })
       .join("");
 
     return `
       <div class="cal-head">
-        <button class="btn btn--sm jelly" type="button" data-cal-nav="-1">←</button>
+        <button class="btn btn--sm jelly" type="button" data-cal-nav="-1" aria-label="Предыдущий месяц">${icon("chevronLeft", "ico--sm")}</button>
         <div class="cal-month">${MONTHS[cal.month - 1]} ${cal.year}</div>
-        <button class="btn btn--sm jelly" type="button" data-cal-nav="1">→</button>
+        <button class="btn btn--sm jelly" type="button" data-cal-nav="1" aria-label="Следующий месяц">${icon("chevronRight", "ico--sm")}</button>
       </div>
       <div class="admin-item__sub" style="text-align:center;margin-bottom:10px">
         Дней с огоньком: <b>${cal.flames_count}</b> · Решено за месяц: <b>${cal.month_total}</b>
@@ -89,7 +90,7 @@
       } else if (r.type === "ticket" && !r.is_used) {
         items.push(`
           <div class="progress-row">
-            <div><div class="admin-item__title">🎟 ${esc(r.title)}</div><div class="admin-item__sub">Можно задать любой вопрос по русскому</div></div>
+            <div><div class="admin-item__title">${icon("ticket", "ico--sm ico--accent")} ${esc(r.title)}</div><div class="admin-item__sub">Можно задать любой вопрос по русскому</div></div>
             <button class="btn btn--sm btn--primary jelly" type="button" data-use-ticket="${r.id}">Задать</button>
           </div>
         `);
@@ -104,14 +105,14 @@
     const eng = S.engagement || { achievements: [], rewards: [] };
     const isDark = window.SignumTheme.current() === "dark";
     const initial = (u.first_name || "S").trim().charAt(0).toUpperCase();
-    const hat = u.equipped_hat ? `<span class="avatar-hat">${HAT_ICON[u.equipped_hat] || "✨"}</span>` : "";
+    const hat = u.equipped_hat ? `<span class="avatar-hat">${icon(HAT_ICON[u.equipped_hat] || "sparkle", "ico--sm")}</span>` : "";
 
     const achHtml = (eng.achievements || []).length
       ? `<div class="badge-grid">${eng.achievements
           .map(
             (a) => `
             <div class="badge-card">
-              <div class="badge-card__icon">${esc(a.icon)}</div>
+              <div class="badge-card__icon">${icon(a.icon, "ico--lg")}</div>
               <div>
                 <div class="badge-card__title">${esc(a.title)}</div>
                 <div class="badge-card__desc">${esc(a.description)} · ${esc(a.month_key)}</div>

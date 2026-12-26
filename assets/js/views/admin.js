@@ -1,6 +1,7 @@
 /* Встроенная админ-панель Mini App: Обзор, Темы, Вопросы + Импорт, Ученики, Жалобы, Доступ, Логи */
 (function () {
   const { S, esc, toast, openSheet, closeSheet } = window.SignumState;
+  const { icon } = window.SignumIcons;
   const api = window.SignumApi;
 
   const cache = {
@@ -496,7 +497,7 @@
       const p = d.progress;
       const hist = (d.recent_answers || [])
         .slice(0, 15)
-        .map((a) => `<div class="log-row">${a.is_correct ? "✅" : "❌"} <b>${esc(a.topic_title)}</b>: ${esc(a.prompt)}</div>`)
+        .map((a) => `<div class="log-row">${a.is_correct ? icon("check", "ico--sm ico--ok") : icon("x", "ico--sm ico--err")} <b>${esc(a.topic_title)}</b>: ${esc(a.prompt)}</div>`)
         .join("");
       openSheet(
         `${d.user.first_name}`,

@@ -99,10 +99,17 @@
 
 .avatar-hat {
   position: absolute;
-  top: -12px;
-  right: -8px;
-  font-size: 1.35rem;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface-solid);
+  border: 1px solid var(--glass-rim);
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Календарь на месяц */
@@ -137,6 +144,7 @@
 
 .cal-cell {
   aspect-ratio: 1;
+  font-variant-numeric: tabular-nums;
   border-radius: 10px;
   border: 1px solid var(--rule);
   background: var(--glass);
@@ -198,7 +206,17 @@
   gap: 9px;
 }
 
-.badge-card__icon { font-size: 1.3rem; line-height: 1.1; }
+.badge-card__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+:root[data-theme="light"] .badge-card__icon { color: var(--accent); }
 .badge-card__title { font-size: 0.84rem; font-weight: 600; color: var(--ink); }
 .badge-card__desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
 

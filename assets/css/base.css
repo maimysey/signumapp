@@ -152,13 +152,31 @@ html, body {
 }
 
 .section-title {
-  font-size: 0.78rem;
+  font-size: 0.86rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.005em;
   color: var(--muted);
   margin: 20px 0 10px 4px;
 }
+
+/* Единая система SVG-иконок */
+.ico {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  vertical-align: -0.18em;
+}
+.ico--xs { width: 13px; height: 13px; }
+.ico--sm { width: 15px; height: 15px; }
+.ico--lg { width: 20px; height: 20px; }
+.ico--flame { color: #fb923c; }
+.ico--accent { color: var(--accent-2); }
+.ico--ok { color: var(--ok); }
+.ico--err { color: var(--err); }
+.ico--muted { color: var(--muted); opacity: 0.65; }
+:root[data-theme="light"] .ico--accent { color: var(--accent); }
+:root[data-theme="light"] .ico--flame { color: #ea580c; }
 
 /* Стеклянные карточки */
 .glass-card {

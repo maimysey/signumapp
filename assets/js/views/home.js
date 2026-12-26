@@ -1,6 +1,7 @@
 /* Главный экран: огонёк/стрик, Быстрый старт, недельная цель + рулетка, Повторить ошибки, Кооператив 1v1 */
 (function () {
   const { S, esc } = window.SignumState;
+  const { icon } = window.SignumIcons;
   const WD = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
   function render() {
@@ -39,15 +40,15 @@
             (d) => `
             <div class="week-day ${d.lit ? "is-lit" : ""} ${d.is_today ? "is-today" : ""}">
               <span>${WD[d.weekday]}</span>
-              <span class="week-day__dot">${d.lit ? "🔥" : d.answered > 0 ? "·" : "○"}</span>
+              <span class="week-day__dot">${d.lit ? icon("flame", "ico--sm ico--flame") : d.answered > 0 ? icon("dot", "ico--xs ico--accent") : icon("ring", "ico--xs ico--muted")}</span>
             </div>`
           )
           .join("")}</div>`
       : "";
 
     const flamePill = st.flame_today
-      ? `<span class="pill pill--ok">🔥 Серия: ${st.current} дн.</span>`
-      : `<span class="pill">🔥 Серия: ${st.current} дн.</span>`;
+      ? `<span class="pill pill--ok">${icon("flame", "ico--sm ico--flame")} Серия: ${st.current} дн.</span>`
+      : `<span class="pill">${icon("flame", "ico--sm ico--muted")} Серия: ${st.current} дн.</span>`;
 
     const mistakesBtn =
       p.open_mistakes > 0
@@ -71,16 +72,16 @@
            </div>`;
 
     const wheelBtnLabel = wk.can_spin
-      ? "🎡 Крутить колесо фортуны"
+      ? `${icon("wheel")} Крутить колесо фортуны`
       : wk.already_spun
-        ? "🎡 Приз недели получен"
-        : `🎡 Колесо фортуны (${wk.answered}/${wk.goal})`;
+        ? `${icon("wheel")} Приз недели получен`
+        : `${icon("wheel")} Колесо фортуны (${wk.answered}/${wk.goal})`;
 
     return `
       ${trialBanner}
       <div class="glass-card hero-card">
         <div class="hero-card__meta">
-          <div class="admin-item__sub" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">
+          <div class="admin-item__sub" style="font-weight:600">
             ${st.flame_today ? "Огонёк зажжён" : "Сегодня до огонька"}
           </div>
           ${flamePill}
@@ -120,7 +121,7 @@
         </div>
         <div style="margin-top:12px">
           <button class="btn btn--full jelly" type="button" data-open-coop>
-            ⚡ Играть вместе
+            ${icon("bolt", "ico--accent")} Играть вместе
           </button>
         </div>
       </div>

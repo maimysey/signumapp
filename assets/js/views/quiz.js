@@ -1,6 +1,7 @@
 /* Экран решения заданий: single, multi, text + мгновенная проверка + пояснение + жалоба на вопрос */
 (function () {
   const { S, esc, toast, openSheet, closeSheet } = window.SignumState;
+  const { icon } = window.SignumIcons;
   const api = window.SignumApi;
 
   function render() {
@@ -74,9 +75,9 @@
             }
             const badge = checked
               ? (checked.correct_indices || []).includes(idx)
-                ? "✓"
+                ? icon("check", "ico--xs")
                 : picked.has(idx)
-                  ? "✕"
+                  ? icon("x", "ico--xs")
                   : String(idx + 1)
               : String(idx + 1);
             return `
@@ -167,7 +168,7 @@
         <button class="btn btn--sm btn--ghost jelly" type="button" data-exit-quiz>← Выйти</button>
         <span class="pill">${qz.index + 1} / ${total} · ${typeHint}</span>
         <button class="btn btn--sm btn--ghost jelly" type="button" data-report-question="${q.id}" title="Сообщить об ошибке">
-          🚩
+          ${icon("flag", "ico--sm")}
         </button>
       </div>
 

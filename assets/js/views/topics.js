@@ -35,7 +35,7 @@
             data-locked="${t.locked ? "1" : "0"}"
           >
             <div class="topic-tile__top">
-              <span class="check-dot" aria-hidden="true">${t.locked ? "🔒" : "✓"}</span>
+              <span class="check-dot" aria-hidden="true">${t.locked ? icon("lock", "ico--xs") : icon("check", "ico--xs")}</span>
               ${lockBadge}
             </div>
             <div>
@@ -58,7 +58,7 @@
         type="button"
         data-toggle-all-topics
       >
-        <span class="check-dot" aria-hidden="true">✓</span>
+        <span class="check-dot" aria-hidden="true">${icon("check", "ico--xs")}</span>
         <div>
           <div class="topic-tile__title">Все доступные темы</div>
           <div class="topic-tile__meta">Тренировать всё подряд (${unlocked.length} тем)</div>
