@@ -1,6 +1,7 @@
 /* Выбор тем для тренировки: плитки 2 в ряд, мультивыбор, «Все темы» и замки пробного режима */
 (function () {
   const { S, esc, toast } = window.SignumState;
+  const { icon } = window.SignumIcons;
 
   function render() {
     const topics = S.topics || [];

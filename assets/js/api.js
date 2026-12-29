@@ -56,7 +56,33 @@
   }
 
   async function download(path, filename) {
-    const resp = await fetch(C.apiUrl.replace(/\/+$/, "") + path, {
+    const base = C.apiUrl.replace(/\/+$/, "");
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      const res = await request("/api/v1/admin/download-ticket", {
+        method: "POST",
+        body: { path },
+      });
+      const sep = path.includes("?") ? "&" : "?";
+      const directUrl = `${base}${path}${sep}ticket=${encodeURIComponent(res.ticket)}`;
+      const canNativeDownload =
+        typeof tg.downloadFile === "function" &&
+        (typeof tg.isVersionAtLeast !== "function" || tg.isVersionAtLeast("8.0"));
+      if (canNativeDownload) {
+        try {
+          tg.downloadFile({ url: directUrl, file_name: filename });
+          return;
+        } catch (_) {
+          // Фолбэк ниже через системный браузер
+        }
+      }
+      if (typeof tg.openLink === "function") {
+        tg.openLink(directUrl);
+        return;
+      }
+    }
+
+    const resp = await fetch(base + path, {
       headers: token ? { Authorization: "Bearer " + token } : {},
     });
     if (!resp.ok) throw new ApiError(resp.status, "download_failed", "Не удалось скачать файл.");
